@@ -1,0 +1,4 @@
+python3 jetson_deteksi_dashboard.py \
+--model skema_a_v3.onnx \
+--kamera 0 \
+--conf 0.25
