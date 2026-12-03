@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pallet Detection Monitor</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<main class="dashboard">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-title">
+            <h1>Pallet Detection</h1>
+            <p>Deteksi palet dan pencahayaan adaptif</p>
+        </div>
+
+        <div class="system-badge" id="systemBadge">
+            <span class="status-dot"></span>
+            <span id="systemText">MENUNGGU</span>
+        </div>
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <section class="main-content">
+
+        <!-- LIVE CAMERA -->
+        <div class="card camera-card">
+
+            <div class="card-heading">
+                <h2>Live Camera</h2>
+
+                <span class="live-indicator" id="cameraBadge">
+                    <span class="status-dot"></span>
+                    LIVE
+                </span>
+            </div>
+
+            <div class="video-container">
+                <img
+                    class="video"
+                    src="/video_feed"
+                    alt="Live camera Jetson Nano"
+                >
+            </div>
+
+        </div>
+
+
+        <!-- INFORMASI MONITORING -->
+        <div class="monitoring-grid">
+
+            <div class="card metric-card">
+                <label>Intensitas Cahaya</label>
+                <strong id="lux">--</strong>
+                <small>Lux</small>
+            </div>
+
+            <div class="card metric-card">
+                <label>Confidence</label>
+                <strong id="confidence">--</strong>
+                <small>Nilai deteksi tertinggi</small>
+            </div>
+
+            <div class="card metric-card">
+                <label>PWM LED</label>
+                <strong id="pwm">--</strong>
+                <small>Kecerahan LED</small>
+            </div>
+
+            <div class="card metric-card">
+                <label>Objek Terdeteksi</label>
+                <strong id="objects">--</strong>
+                <small>Jumlah palet</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATUS SISTEM -->
+    <section class="card status-card">
+
+        <h2>Status Sistem</h2>
+
+        <div class="status-grid">
+
+            <div class="status-column">
+
+                <div class="status-row">
+                    <span>Status deteksi</span>
+                    <strong id="status">--</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>State kontrol</span>
+                    <strong id="state">--</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>Inferensi</span>
+                    <strong id="infer">--</strong>
+                </div>
+
+            </div>
+
+
+            <div class="status-column">
+
+                <div class="status-row">
+                    <span>FPS</span>
+                    <strong id="fps">--</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>Kamera</span>
+                    <strong id="camera">--</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>Pembaruan</span>
+                    <strong id="updated">--</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        NVIDIA Jetson Nano B01 4GB
+        <span>•</span>
+        Jaringan Lokal
+    </footer>
+
+</main>
+
+<script src="/static/js/dashboard.js"></script>
+
+</body>
+</html>

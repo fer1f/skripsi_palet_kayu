@@ -1,0 +1,589 @@
+/* =========================================================
+   PALET DETECTION MONITOR
+   Optimized Desktop, Laptop, Tablet & Mobile
+   ========================================================= */
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #e8eef7;
+    background: #080f1c;
+
+    --bg: #080f1c;
+    --card: #142033;
+    --border: #263951;
+    --text: #e8eef7;
+    --muted: #9badc4;
+    --green: #75e0a1;
+    --red: #ff9292;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #14243b 0%, transparent 40%),
+        var(--bg);
+}
+
+
+/* =========================================================
+   DASHBOARD CONTAINER
+   ========================================================= */
+
+.dashboard {
+    width: min(1400px, 96%);
+    margin: 0 auto;
+    padding: 18px 0 20px;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.header-title p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.system-badge,
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.system-badge {
+    padding: 8px 13px;
+    color: var(--green);
+    background: #123d2c;
+    border: 1px solid #216b49;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+.system-badge.offline {
+    color: var(--red);
+    background: #461d27;
+    border-color: #79313c;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #45df91;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.offline .status-dot {
+    background: #ff6565;
+}
+
+
+/* =========================================================
+   MAIN CONTENT (Menyesuaikan ukuran video kamera)
+   ========================================================= */
+
+.main-content {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(300px, 1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   CARD GLOBAL
+   ========================================================= */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   CAMERA
+   ========================================================= */
+
+.camera-card {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.card-heading h2,
+.status-card h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.live-indicator {
+    color: var(--green);
+    white-space: nowrap;
+}
+
+.video-container {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #05090f;
+    border-radius: 10px;
+    line-height: 0;
+}
+
+.video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 62vh;
+    background: #05090f;
+}
+
+
+/* =========================================================
+   MONITORING METRICS
+   ========================================================= */
+
+.monitoring-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+}
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 16px 12px;
+    text-align: center;
+}
+
+.metric-card label {
+    color: #c1ccdc;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.metric-card strong {
+    display: block;
+    margin: 12px 0 5px;
+    font-size: clamp(25px, 2.5vw, 34px);
+    font-weight: 500;
+    color: #f1f5fb;
+    overflow-wrap: anywhere;
+}
+
+.metric-card small {
+    color: #8498b1;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   STATUS SYSTEM
+   ========================================================= */
+
+.status-card {
+    margin-top: 14px;
+}
+
+.status-card h2 {
+    margin-bottom: 12px;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.status-column {
+    min-width: 0;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #293950;
+    font-size: 13px;
+}
+
+.status-row:last-child {
+    border-bottom: none;
+}
+
+.status-row span {
+    color: #a8b7ca;
+}
+
+.status-row strong {
+    color: var(--text);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#status {
+    color: #55df91;
+}
+
+#camera {
+    color: #55df91;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    text-align: center;
+    margin-top: 16px;
+    color: #8495aa;
+    font-size: 12px;
+}
+
+footer span {
+    margin: 0 5px;
+}
+
+
+/* =========================================================
+   DESKTOP & LAPTOP
+   ========================================================= */
+
+@media (min-width: 851px) {
+
+    .dashboard {
+        padding: 14px 0 16px;
+    }
+
+    .header {
+        margin-bottom: 14px;
+    }
+
+    .header-title h1 {
+        font-size: 24px;
+    }
+
+    .header-title p {
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    .system-badge {
+        padding: 7px 11px;
+        font-size: 12px;
+    }
+
+    .camera-card {
+        padding: 12px;
+    }
+
+    .card-heading {
+        margin-bottom: 10px;
+    }
+
+    .card-heading h2 {
+        font-size: 16px;
+    }
+
+    .metric-card {
+        padding: 14px 10px;
+    }
+
+    .metric-card label {
+        font-size: 13px;
+    }
+
+    .metric-card strong {
+        font-size: clamp(24px, 2.3vw, 32px);
+        margin: 8px 0 4px;
+    }
+
+    .metric-card small {
+        font-size: 11px;
+    }
+
+    .status-card {
+        margin-top: 12px;
+        padding: 12px 15px;
+    }
+
+    .status-card h2 {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .status-row {
+        padding: 7px 0;
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   LAPTOP SHORT SCREEN (Max height 700px)
+   ========================================================= */
+
+@media (min-width: 851px) and (max-height: 700px) {
+
+    .dashboard {
+        padding-top: 10px;
+    }
+
+    .header {
+        margin-bottom: 10px;
+    }
+
+    .header-title h1 {
+        font-size: 21px;
+    }
+
+    .header-title p {
+        font-size: 11px;
+    }
+
+    .video {
+        max-height: 52vh;
+    }
+
+    .camera-card,
+    .card {
+        padding: 10px;
+    }
+
+    .card-heading {
+        margin-bottom: 8px;
+    }
+
+    .metric-card strong {
+        font-size: 23px;
+        margin: 5px 0 3px;
+    }
+
+    .metric-card label {
+        font-size: 11px;
+    }
+
+    .metric-card small {
+        font-size: 10px;
+    }
+
+    .status-card {
+        margin-top: 10px;
+        padding: 9px 12px;
+    }
+
+    .status-row {
+        padding: 5px 0;
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .dashboard {
+        width: 96%;
+        padding: 15px 0;
+    }
+
+    .main-content {
+        grid-template-columns: minmax(0, auto) minmax(240px, 1fr);
+        gap: 10px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .video {
+        max-height: 50vh;
+    }
+
+    .monitoring-grid {
+        gap: 10px;
+    }
+
+    .metric-card {
+        padding: 10px 7px;
+    }
+
+    .metric-card label {
+        font-size: 12px;
+    }
+
+    .metric-card strong {
+        font-size: 25px;
+    }
+
+    .status-row {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        width: 100%;
+        padding: 14px 12px;
+    }
+
+    .header {
+        margin-bottom: 14px;
+        gap: 8px;
+    }
+
+    .header-title h1 {
+        font-size: 22px;
+    }
+
+    .header-title p {
+        font-size: 12px;
+    }
+
+    .system-badge {
+        font-size: 10px;
+        padding: 6px 8px;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .camera-card {
+        width: 100%;
+    }
+
+    .video-container {
+        width: 100%;
+    }
+
+    .video {
+        width: 100%;
+        max-height: none;
+    }
+
+    .monitoring-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 10px;
+    }
+
+    .metric-card {
+        min-height: 120px;
+    }
+
+    .metric-card strong {
+        font-size: 27px;
+        margin: 8px 0 4px;
+    }
+
+    .status-card {
+        margin-top: 12px;
+    }
+
+    .status-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .status-row {
+        font-size: 13px;
+    }
+
+    footer {
+        margin-top: 14px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .header-title h1 {
+        font-size: 19px;
+    }
+
+    .header-title p {
+        font-size: 11px;
+    }
+
+    .metric-card label {
+        font-size: 11px;
+    }
+
+    .metric-card strong {
+        font-size: 24px;
+    }
+
+    .card-heading h2 {
+        font-size: 15px;
+    }
+}
